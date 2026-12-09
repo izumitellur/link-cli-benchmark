@@ -1,0 +1,7 @@
+[package]
+name = "link-cli-benchmark"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+link-cli = { version = "=3.6.2", default-features = false }
