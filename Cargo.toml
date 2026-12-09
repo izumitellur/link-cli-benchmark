@@ -5,3 +5,13 @@ edition = "2021"
 
 [dependencies]
 link-cli = { version = "=3.6.2", default-features = false }
+
+[features]
+counters = []
+direct-ids = []
+graph3 = []
+native-writes = []
+reserve = []
+
+[build-dependencies]
+cc = "1"

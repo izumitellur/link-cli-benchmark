@@ -1,0 +1,17 @@
+nodes_with_placeholders=1005,original_edges=25571,metadata_links=25571,checksum=45345601496
+backend,workload,median_ms,min_ms,max_ms,instructions_per_op
+link-cli,build_52147,4.2696,4.0721,4.4733,855.22
+link-cli,enumerate_100000,12.7854,11.8257,13.4485,1604.49
+link-cli,update_10000,2.9369,2.8139,3.1907,1381.94
+indexed-graph3,build_52147,6.3501,6.1283,6.7385,1017.01
+indexed-graph3,enumerate_100000,13.6754,13.2598,15.5712,1205.91
+indexed-graph3,update_10000,3.6887,3.5068,3.9407,1490.76
+median_cycles_per_op,link-cli,build_52147,212.19
+median_cycles_per_op,link-cli,enumerate_100000,332.77
+median_cycles_per_op,link-cli,update_10000,765.47
+median_cycles_per_op,indexed-graph3,build_52147,315.87
+median_cycles_per_op,indexed-graph3,enumerate_100000,354.19
+median_cycles_per_op,indexed-graph3,update_10000,961.65
+clock_floor,samples=100000,p50_ns=41,p95_ns=42,p99_ns=42
+endpoint_enumeration_latency,link-cli,samples=100000,p50_ns=84,p95_ns=375,p99_ns=584
+endpoint_enumeration_latency,indexed-graph3,samples=100000,p50_ns=83,p95_ns=500,p99_ns=917

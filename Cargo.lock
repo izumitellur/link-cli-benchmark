@@ -472,6 +472,7 @@ dependencies = [
 name = "link-cli-benchmark"
 version = "0.1.0"
 dependencies = [
+ "cc",
  "link-cli",
 ]
 
