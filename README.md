@@ -18,6 +18,16 @@ gzip -dc email-Eu-core.txt.gz | target/release/link-cli-benchmark
 gzip -dc wiki-Vote.txt.gz | target/release/link-cli-benchmark
 ```
 
+Для прогона x86-64 под Rosetta на том же Apple Silicon Mac:
+
+```sh
+rustup target add x86_64-apple-darwin
+cargo build --locked --release --target x86_64-apple-darwin
+file target/x86_64-apple-darwin/release/link-cli-benchmark
+gzip -dc email-Eu-core.txt.gz | arch -x86_64 target/x86_64-apple-darwin/release/link-cli-benchmark
+gzip -dc wiki-Vote.txt.gz | arch -x86_64 target/x86_64-apple-darwin/release/link-cli-benchmark
+```
+
 Формат входа: два целых ID на строку, комментарии начинаются с `#`.
 Источники: [email-Eu-core](https://snap.stanford.edu/data/email-Eu-core.html),
 [Wiki-Vote](https://snap.stanford.edu/data/wiki-Vote.html). Датасеты не
@@ -64,3 +74,21 @@ Apple M4 Pro, macOS arm64, rustc 1.100.1, release. Медиана 9 серий,
 Полные списки ID совпали с эталоном на обоих наборах, до и после обновлений.
 Запросы по обоим ролям сведены в одну серию: попадания, промахи и размеры
 выдачи отдельно не измерялись.
+
+### Повторный прогон: ARM64 и Rosetta
+
+Тот же M4 Pro, код, `Cargo.lock` и входные файлы. `file` подтвердил
+архитектуры Mach-O: arm64 и x86_64. У каждого замера медиана 9 серий, мс.
+
+| Набор | Операция | Link CLI ARM64 | Link CLI Rosetta | Граф ARM64 | Граф Rosetta |
+|---|---|---:|---:|---:|---:|
+| Email | Построение | 30.99 | 66.13 | 3.99 | 6.52 |
+| Email | Выдача ID | 60.77 | 123.74 | 10.70 | 18.11 |
+| Email | Обновления | 10.05 | 14.00 | 3.04 | 3.86 |
+| Wiki | Построение | 133.32 | 286.86 | 13.76 | 23.46 |
+| Wiki | Выдача ID | 53.40 | 102.27 | 11.99 | 19.40 |
+| Wiki | Обновления | 13.93 | 21.09 | 3.48 | 4.97 |
+
+Проверки списков ID прошли на обеих архитектурах. Контрольные суммы
+идентичны: Email `45345601496`, Wiki `98983151335`.
+Это x86-64 под трансляцией на M4 Pro, не результат на физическом Intel/AMD.
